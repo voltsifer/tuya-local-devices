@@ -1,0 +1,818 @@
+# Local Tuya profile. Same product ID as tomzn_swc32v4_breaker; choose this variant manually.
+# Only DP 16 controls the switch. No protection settings or test commands.
+# v2, model 000004jonx. DP 101: remaining countdown in seconds; original name retained for HA unique ID.
+# DP 9 fault bitmap, bit index from Tuya label order (nonzero faults not tested):
+# 0: short_circuit_alarm
+# 1: surge_alarm
+# 2: overload_alarm
+# 3: leakagecurr_alarm
+# 4: temp_dif_fault
+# 5: fire_alarm
+# 6: high_power_alarm
+# 7: self_test_alarm
+# 8: ov_cr
+# 9: unbalance_alarm
+# 10: ov_vol
+# 11: undervoltage_alarm
+# 12: miss_phase_alarm
+# 13: outage_alarm
+# 14: magnetism_alarm
+# 15: credit_alarm
+# 16: no_balance_alarm
+name: Three-phase breaker (W)
+products:
+- id: sh45wydgedautxda
+  manufacturer: Tuya
+  model: WiFi MCB 4P 000004jonx (W)
+entities:
+- entity: switch
+  dps:
+  - id: 16
+    type: boolean
+    name: switch
+  name: Switch
+- entity: sensor
+  class: energy
+  dps:
+  - id: 1
+    type: integer
+    unit: kWh
+    class: total_increasing
+    name: sensor
+    mapping:
+    - scale: 100
+  name: Total energy
+- entity: sensor
+  class: voltage
+  dps:
+  - id: 6
+    optional: true
+    force: true
+    type: base64
+    unit: V
+    class: measurement
+    name: sensor
+    mask: "FFFF000000000000"
+    mapping:
+    - scale: 10
+  name: Phase A voltage
+- entity: sensor
+  class: current
+  dps:
+  - id: 6
+    optional: true
+    force: true
+    type: base64
+    unit: A
+    name: sensor
+    mask: "0000FFFFFF000000"
+    class: measurement
+    mapping:
+    - scale: 1000
+  name: Phase A current
+- entity: sensor
+  class: power
+  dps:
+  - id: 6
+    optional: true
+    force: true
+    type: base64
+    unit: W
+    name: sensor
+    mask: "0000000000FFFFFF"
+    class: measurement
+  name: Phase A power
+- entity: sensor
+  class: voltage
+  dps:
+  - id: 7
+    optional: true
+    force: true
+    type: base64
+    unit: V
+    class: measurement
+    name: sensor
+    mask: "FFFF000000000000"
+    mapping:
+    - scale: 10
+  name: Phase B voltage
+- entity: sensor
+  class: current
+  dps:
+  - id: 7
+    optional: true
+    force: true
+    type: base64
+    unit: A
+    name: sensor
+    mask: "0000FFFFFF000000"
+    class: measurement
+    mapping:
+    - scale: 1000
+  name: Phase B current
+- entity: sensor
+  class: power
+  dps:
+  - id: 7
+    optional: true
+    force: true
+    type: base64
+    unit: W
+    name: sensor
+    mask: "0000000000FFFFFF"
+    class: measurement
+  name: Phase B power
+- entity: sensor
+  class: voltage
+  dps:
+  - id: 8
+    optional: true
+    force: true
+    type: base64
+    unit: V
+    class: measurement
+    name: sensor
+    mask: "FFFF000000000000"
+    mapping:
+    - scale: 10
+  name: Phase C voltage
+- entity: sensor
+  class: current
+  dps:
+  - id: 8
+    optional: true
+    force: true
+    type: base64
+    unit: A
+    name: sensor
+    mask: "0000FFFFFF000000"
+    class: measurement
+    mapping:
+    - scale: 1000
+  name: Phase C current
+- entity: sensor
+  class: power
+  dps:
+  - id: 8
+    optional: true
+    force: true
+    type: base64
+    unit: W
+    name: sensor
+    mask: "0000000000FFFFFF"
+    class: measurement
+  name: Phase C power
+- entity: sensor
+  class: current
+  dps:
+  - id: 15
+    type: integer
+    unit: mA
+    name: sensor
+    class: measurement
+  name: Leakage current
+- entity: sensor
+  class: temperature
+  dps:
+  - id: 102
+    type: integer
+    unit: C
+    name: sensor
+    class: measurement
+    mapping:
+    - scale: 10
+  name: Temperature
+- entity: sensor
+  name: Fault bitmap
+  category: diagnostic
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+- entity: sensor
+  name: Prepaid balance
+  category: diagnostic
+  dps:
+  - id: 13
+    type: integer
+    name: sensor
+    optional: true
+    unit: kWh
+    mapping:
+    - scale: 100
+- entity: sensor
+  name: Breaker number
+  category: diagnostic
+  dps:
+  - id: 19
+    type: string
+    name: sensor
+    optional: true
+- entity: sensor
+  name: Raw DP 101
+  class: duration
+  icon: mdi:timer-outline
+  category: diagnostic
+  dps:
+  - id: 101
+    type: integer
+    name: sensor
+    optional: true
+    unit: s
+
+# DP9 bit order follows Tuya typeSpec.label.
+- entity: binary_sensor
+  name: Short circuit alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000001'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Surge alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000002'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Overload alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000004'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Leakage current alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: "00000008"
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Temperature difference alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000010'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Fire alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000020'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: High power alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000040'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Self test alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: "00000080"
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Overcurrent alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000100'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Current imbalance alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000200'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Overvoltage alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00000400'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Undervoltage alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: "00000800"
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Phase loss alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00001000'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Power outage alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00002000'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Magnetic interference alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00004000'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: Low credit alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: "00008000"
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+- entity: binary_sensor
+  name: No balance alarm
+  category: diagnostic
+  class: problem
+  dps:
+  - id: 9
+    type: integer
+    name: sensor
+    optional: true
+    mask: '00010000'
+    mapping:
+    - dps_val: 0
+      value: false
+    - dps_val: 1
+      value: true
+
+# DPs 17/18: observed record order; only expose thresholds when code and mode match.
+# alarm_only = 0, trip = 1. Unconfirmed codes have no inferred unit.
+- entity: sensor
+  name: Protection block 17 raw
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    force: true
+- entity: sensor
+  name: Overload threshold
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    mask: "0000FFFF0000000000000000"
+    unit: kW
+  - id: 17
+    type: base64
+    name: available
+    optional: true
+    mask: "FFFF0000FF000000FF000000"
+    mapping:
+    - dps_val: 55340232238308524037
+      value: true
+    - dps_val: 55412289832346451973
+      value: true
+    - value: false
+- entity: sensor
+  name: Overload response
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    mask: "00FF00000000000000000000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 17
+    type: base64
+    name: available
+    optional: true
+    mask: "FFFF0000FF000000FF000000"
+    mapping:
+    - dps_val: 55340232238308524037
+      value: true
+    - dps_val: 55412289832346451973
+      value: true
+    - value: false
+- entity: sensor
+  name: DP17 code 4 threshold
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    mask: "000000000000FFFF00000000"
+  - id: 17
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FFFF0000FF000000"
+    mapping:
+    - dps_val: 55340232238308524037
+      value: true
+    - dps_val: 55340232238325301253
+      value: true
+    - value: false
+- entity: sensor
+  name: DP17 code 4 response
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    mask: "0000000000FF000000000000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 17
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FFFF0000FF000000"
+    mapping:
+    - dps_val: 55340232238308524037
+      value: true
+    - dps_val: 55340232238325301253
+      value: true
+    - value: false
+- entity: sensor
+  name: DP17 code 5 threshold
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    mask: "00000000000000000000FFFF"
+  - id: 17
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FF000000FFFF0000"
+    mapping:
+    - dps_val: 14167099453006982153472
+      value: true
+    - dps_val: 14167099453006982153473
+      value: true
+    - value: false
+- entity: sensor
+  name: DP17 code 5 response
+  category: diagnostic
+  dps:
+  - id: 17
+    type: base64
+    name: sensor
+    optional: true
+    mask: "000000000000000000FF0000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 17
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FF000000FFFF0000"
+    mapping:
+    - dps_val: 14167099453006982153472
+      value: true
+    - dps_val: 14167099453006982153473
+      value: true
+    - value: false
+- entity: sensor
+  name: Protection block 18 raw
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    force: true
+- entity: sensor
+  name: Overcurrent threshold
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "0000FFFF000000000000000000000000"
+    unit: A
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FFFF0000FF000000FF000000FF000000"
+    mapping:
+    - dps_val: 79228162569604569831852474376
+      value: true
+    - dps_val: 79537647579425914900577255432
+      value: true
+    - value: false
+- entity: sensor
+  name: Overcurrent response
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "00FF0000000000000000000000000000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FFFF0000FF000000FF000000FF000000"
+    mapping:
+    - dps_val: 79228162569604569831852474376
+      value: true
+    - dps_val: 79537647579425914900577255432
+      value: true
+    - value: false
+- entity: sensor
+  name: Overvoltage threshold
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "000000000000FFFF0000000000000000"
+    unit: V
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FFFF0000FF000000FF000000"
+    mapping:
+    - dps_val: 79228162569604569831852474376
+      value: true
+    - dps_val: 79228162569676627425890402312
+      value: true
+    - value: false
+- entity: sensor
+  name: Overvoltage response
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "0000000000FF00000000000000000000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FFFF0000FF000000FF000000"
+    mapping:
+    - dps_val: 79228162569604569831852474376
+      value: true
+    - dps_val: 79228162569676627425890402312
+      value: true
+    - value: false
+- entity: sensor
+  name: DP18 code 4 threshold
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "00000000000000000000FFFF00000000"
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FF000000FFFF0000FF000000"
+    mapping:
+    - dps_val: 79228162569604569831852474376
+      value: true
+    - dps_val: 79228162569604569831869251592
+      value: true
+    - value: false
+- entity: sensor
+  name: DP18 code 4 response
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "000000000000000000FF000000000000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FF000000FFFF0000FF000000"
+    mapping:
+    - dps_val: 79228162569604569831852474376
+      value: true
+    - dps_val: 79228162569604569831869251592
+      value: true
+    - value: false
+- entity: sensor
+  name: DP18 code 8 threshold
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "0000000000000000000000000000FFFF"
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FF000000FF000000FFFF0000"
+    mapping:
+    - dps_val: 20282409617818769876954233440256
+      value: true
+    - dps_val: 20282409617818769876954233440257
+      value: true
+    - value: false
+- entity: sensor
+  name: DP18 code 8 response
+  category: diagnostic
+  dps:
+  - id: 18
+    type: base64
+    name: sensor
+    optional: true
+    mask: "00000000000000000000000000FF0000"
+    mapping:
+    - dps_val: 0
+      value: alarm_only
+    - dps_val: 1
+      value: trip
+  - id: 18
+    type: base64
+    name: available
+    optional: true
+    mask: "FF000000FF000000FF000000FFFF0000"
+    mapping:
+    - dps_val: 20282409617818769876954233440256
+      value: true
+    - dps_val: 20282409617818769876954233440257
+      value: true
+    - value: false

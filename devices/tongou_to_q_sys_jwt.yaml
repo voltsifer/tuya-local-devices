@@ -1,0 +1,557 @@
+# Tongou TO-Q-SYS-JWT, product npz3qtdolailwnw3.
+# Based on owner diagnostics and Query Things Data Model fpy1o8 (2026-11-30).
+# Offline validated only; local writes still require hardware verification.
+# Shared entity names/types follow Zigbee2MQTT TO-Q-SYS-JZT.
+# Wi-Fi DP IDs, protection limits and write encodings remain model-specific.
+# Main switch is unnamed; phase power is W; power factor is percent.
+# DP 12 omitted: cloud boolean conflicts with local enum energy_reset/empty.
+# DP 138 cycle timer encoding is not implemented.
+# Password and reset/charge controls are disabled by default.
+name: Circuit breaker with LCD
+products:
+  - id: npz3qtdolailwnw3
+    manufacturer: Tongou
+    model: TO-Q-SYS-JWT
+entities:
+  - entity: switch
+    icon: mdi:fuse
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 1
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+      - id: 125
+        type: integer
+        name: dp_125_raw
+        optional: true
+  - entity: sensor
+    class: voltage
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        unit: V
+        class: measurement
+        mask: FFFF000000000000
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: current
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        unit: A
+        class: measurement
+        mask: 0000FFFFFF000000
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    class: power
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        unit: W
+        class: measurement
+        mask: 0000000000FFFFFF
+  - entity: sensor
+    name: AC frequency
+    class: frequency
+    dps:
+      - id: 32
+        type: integer
+        name: sensor
+        optional: true
+        unit: Hz
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: select
+    translation_key: initial_state
+    category: config
+    dps:
+      - id: 142
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: 'off'
+            value: 'off'
+          - dps_val: 'on'
+            value: 'on'
+          - dps_val: memory
+            value: memory
+  - entity: binary_sensor
+    name: Prepayment enabled
+    category: diagnostic
+    dps:
+      - id: 11
+        type: boolean
+        name: sensor
+        optional: true
+  - entity: sensor
+    name: Balance energy
+    class: energy_storage
+    category: diagnostic
+    dps:
+      - id: 13
+        type: integer
+        name: sensor
+        optional: true
+        unit: kWh
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: switch
+    name: Prepayment
+    category: config
+    dps:
+      - id: 11
+        type: boolean
+        name: switch
+        optional: true
+  - entity: switch
+    name: Report state changes
+    category: config
+    dps:
+      - id: 111
+        type: boolean
+        name: switch
+        optional: true
+  - entity: switch
+    name: Current recloser
+    category: config
+    dps:
+      - id: 144
+        type: boolean
+        name: switch
+        optional: true
+  - entity: switch
+    name: Power recloser
+    category: config
+    dps:
+      - id: 145
+        type: boolean
+        name: switch
+        optional: true
+  - entity: switch
+    name: Voltage recloser
+    category: config
+    dps:
+      - id: 146
+        type: boolean
+        name: switch
+        optional: true
+  - entity: select
+    category: config
+    dps:
+      - id: 101
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Closed
+            value: ignore
+          - dps_val: Alarm
+            value: alarm
+    translation_key: breaker_trigger_action
+    translation_placeholders:
+      trigger: Prepay shortage
+  - entity: select
+    category: config
+    dps:
+      - id: 102
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Closed
+            value: Ignore
+          - dps_val: Alarm
+            value: Alarm
+          - dps_val: Trip
+            value: Trip
+    name: Over voltage setting
+  - entity: select
+    category: config
+    dps:
+      - id: 103
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Closed
+            value: Ignore
+          - dps_val: Alarm
+            value: Alarm
+          - dps_val: Trip
+            value: Trip
+    name: Under voltage setting
+  - entity: select
+    category: config
+    dps:
+      - id: 104
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Closed
+            value: Ignore
+          - dps_val: Alarm
+            value: Alarm
+          - dps_val: Trip
+            value: Trip
+    name: Over current setting
+  - entity: select
+    category: config
+    dps:
+      - id: 105
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Closed
+            value: Ignore
+          - dps_val: Alarm
+            value: Alarm
+          - dps_val: Trip
+            value: Trip
+    name: Over power setting
+  - entity: select
+    category: config
+    dps:
+      - id: 107
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Closed
+            value: Ignore
+          - dps_val: Alarm
+            value: Alarm
+          - dps_val: Trip
+            value: Trip
+    name: Temperature setting
+  - entity: number
+    name: Over current threshold
+    category: config
+    class: current
+    dps:
+      - id: 114
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 1
+          max: 50
+        unit: A
+        mapping:
+          - step: 1
+  - entity: number
+    name: Over voltage threshold
+    category: config
+    class: voltage
+    dps:
+      - id: 115
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 100
+          max: 280
+        unit: V
+        mapping:
+          - step: 1
+  - entity: number
+    name: Under voltage threshold
+    category: config
+    class: voltage
+    dps:
+      - id: 116
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 100
+          max: 280
+        unit: V
+        mapping:
+          - step: 1
+  - entity: number
+    name: Temperature threshold
+    category: config
+    class: temperature
+    dps:
+      - id: 118
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: -250
+          max: 800
+        unit: °C
+        mapping:
+          - step: 1
+            scale: 10
+  - entity: number
+    name: Over power threshold
+    category: config
+    class: power
+    dps:
+      - id: 119
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 5
+          max: 12500
+        unit: W
+        mapping:
+          - step: 1
+  - entity: number
+    name: Prepay shortage threshold
+    category: config
+    class: energy_storage
+    dps:
+      - id: 120
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 10
+          max: 500
+        unit: kWh
+        mapping:
+          - step: 1
+  - entity: number
+    name: Report interval
+    category: config
+    class: duration
+    dps:
+      - id: 137
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 60
+          max: 600
+        unit: s
+        mapping:
+          - step: 1
+  - entity: number
+    name: Charge energy
+    category: config
+    class: energy_storage
+    hidden: true
+    dps:
+      - id: 14
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 0
+          max: 999999
+        unit: kWh
+        mapping:
+          - step: 1
+            scale: 100
+  - entity: number
+    name: Device password
+    category: config
+    hidden: true
+    dps:
+      - id: 106
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 0
+          max: 9999
+        mapping:
+          - step: 1
+  - entity: select
+    name: Control mode
+    category: config
+    dps:
+      - id: 108
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Local_Lock
+            value: local_lock
+          - dps_val: Local_Mode
+            value: local_mode
+          - dps_val: Remote_Mode
+            value: remote_mode
+          - dps_val: Full_Control
+            value: full_control
+  - entity: select
+    name: Lcd rotation
+    category: config
+    dps:
+      - id: 143
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Forward
+            value: FWD
+          - dps_val: Reverse
+            value: REV
+  - entity: switch
+    name: Lcd backlight off
+    category: config
+    icon: mdi:monitor-off
+    dps:
+      - id: 141
+        type: boolean
+        name: switch
+        optional: true
+  - entity: number
+    name: Lcd brightness
+    category: config
+    icon: mdi:brightness-6
+    mode: slider
+    dps:
+      - id: 140
+        type: integer
+        name: value
+        optional: true
+        unit: "%"
+        # Wi-Fi provides five levels; represent these as 20/40/60/80/100%.
+        range:
+          min: 1
+          max: 5
+        mapping:
+          - scale: 0.05
+            step: 1
+  - entity: sensor
+    name: Power direction
+    class: enum
+    category: diagnostic
+    dps:
+      - id: 37
+        type: string
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: forward
+            value: forward
+          - dps_val: reverse
+            value: reverse
+  - entity: sensor
+    name: Power factor
+    class: power_factor
+    dps:
+      - id: 50
+        type: integer
+        name: sensor
+        optional: true
+        unit: "%"
+        # Tuya scale 2 gives a ratio: raw 68 = 0.68 = 68%.
+        class: measurement
+  - entity: sensor
+    name: Temperature
+    class: temperature
+    dps:
+      - id: 131
+        type: integer
+        name: sensor
+        optional: true
+        unit: °C
+        mapping:
+          - scale: 10
+        class: measurement
+  - entity: sensor
+    name: Event
+    class: enum
+    icon: mdi:eye
+    dps:
+      - id: 110
+        type: string
+        name: sensor
+        optional: true
+        mapping:
+          - dps_val: Normal
+            value: normal
+          - dps_val: Over_Current_Trip
+            value: over_current_trip
+          - dps_val: Over_Power_Trip
+            value: over_power_trip
+          - dps_val: High_Temp_Trip
+            value: high_temp_trip
+          - dps_val: Over_Voltage_Trip
+            value: over_voltage_trip
+          - dps_val: Under_Voltage_Trip
+            value: under_voltage_trip
+          - dps_val: Over_Current_Alarm
+            value: over_current_alarm
+          - dps_val: Over_Power_Alarm
+            value: over_power_alarm
+          - dps_val: High_Temp_Alarm
+            value: high_temp_alarm
+          - dps_val: Over_Voltage_Alarm
+            value: over_voltage_alarm
+          - dps_val: Under_Voltage_Alarm
+            value: under_voltage_alarm
+          - dps_val: Remote_ON
+            value: remote_on
+          - dps_val: Remote_OFF
+            value: remote_off
+          - dps_val: Manual_ON
+            value: manual_on
+          - dps_val: Manual_OFF
+            value: manual_off
+          - dps_val: Restore_Default
+            value: restore_default
+          - dps_val: Electricity_Shortage
+            value: electricity_shortage
+          - dps_val: Electricity_Shortage_Alarm
+            value: electricity_shortage_alarm
+          - dps_val: Timing_switch_ON
+            value: timing_switch_On
+          - dps_val: Timing_switch_OFF
+            value: timing_switch_off
+          - dps_val: Electricity_Reset
+            value: electricity_reset
+          - dps_val: Overcurrent_Recloser
+            value: overcurrent_recloser
+          - dps_val: Voltage_Recloser
+            value: voltage_recloser
+          - dps_val: Overpower_Recloser
+            value: overpower_recloser
+  - entity: button
+    name: Factory reset
+    category: config
+    hidden: true
+    dps:
+      - id: 34
+        type: boolean
+        name: button
+        optional: true
+  - entity: button
+    name: Restore default settings
+    category: config
+    hidden: true
+    dps:
+      - id: 113
+        type: boolean
+        name: button
+        optional: true
