@@ -25,8 +25,24 @@ After a HACS update, check that the YAML still exists. Restore it from your copy
 
 - **TO-Q-SYS-JWT:** offline checks only. DP 12 omitted due to inconsistent types. DP 138 cycle scheduling is not implemented.
 - **TOQCB2L:** packed phase readings on DPs 6–8. DP 109 omitted. Writes on both Tongou models are not hardware-verified. Do not rely on these profiles for electrical protection.
-- **4P v3:** compared with local diagnostics and cloud model `000004jonx`. The same model ID was [reported for SMTONOFF STB3L-125/WJ](https://github.com/make-all/tuya-local/issues/2813); the retail model is not confirmed. Uses DP 9 for 17 alarm flags. Protection blocks 17 and 18 are read-only and may be absent over LAN. Unverified thresholds retain numeric labels. See CONTROLS.md for writable commands. Do not trigger a fault to test the profile.
+- **4P v3:** compared with local diagnostics and cloud model `000004jonx`. The same model ID was [reported for SMTONOFF STB3L-125/WJ](https://github.com/make-all/tuya-local/issues/2813); the retail model is not confirmed. Uses DP 9 for 17 alarm flags. Protection blocks 17 and 18 are read-only and may be absent over LAN. Record names follow Smart Life; unverified units are omitted. See CONTROLS.md for writable commands. Do not trigger a fault to test the profile.
 
 For reports, include the profile filename, firmware and integration versions, and redacted DP examples. Never post credentials, local keys, device IDs or full diagnostics.
 
 The 4P definition adapts [TOMZN SWC32v4](https://github.com/make-all/tuya-local/blob/2026.12.0/custom_components/tuya_local/devices/tomzn_swc32v4_breaker.yaml). See [upstream copyright and permission notice](LICENSE-upstream.md).
+
+## 4P · Smart Life protection records
+
+| DP:code | Label | Russian |
+|---|---|---|
+| 17:3 | Overload | Перегрузка по мощности |
+| 17:4 | Leakage current | Ток утечки |
+| 17:5 | High temperature | Перегрев |
+| 18:1 | Overcurrent | Превышение тока |
+| 18:3 | Overvoltage | Повышенное напряжение |
+| 18:4 | Undervoltage | Пониженное напряжение |
+| 18:8 | Insufficient balance | Предупреждение о недостаточном балансе |
+
+Each record has a threshold and a response. Insufficient balance is a prepaid credit warning, not phase imbalance. Labels do not establish valid write ranges. Missing local data does not mean protection is off.
+
+**Upgrade:** Changing the four former numeric names (17:4, 17:5, 18:4, 18:8) changes the unique IDs of eight diagnostic entities. To retain those IDs, keep the previous YAML and edit only their display names in Home Assistant.
