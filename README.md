@@ -1,3 +1,5 @@
+> **Experimental 4P controls — 55 definitions.** [Setup and risks](CONTROLS.md). For monitoring only use the main branch.
+
 # Tuya Local · Circuit breaker profiles
 
 Community YAML profiles for [make-all/tuya-local](https://github.com/make-all/tuya-local) in Home Assistant. These are experimental device definitions, not a standalone integration. [Инструкция на русском](README.ru.md).
@@ -6,7 +8,7 @@ Community YAML profiles for [make-all/tuya-local](https://github.com/make-all/tu
 |---|---|---:|---|
 | Tongou TO-Q-SYS-JWT · LCD | `npz3qtdolailwnw3` | 39 | [YAML](devices/tongou_to_q_sys_jwt.yaml) |
 | Tongou TOQCB2L · three-phase | `zu2nvxu4wv9gruem` | 36 | [YAML](devices/tongou_toqcb2l_circuitbreaker.yaml) |
-| Tuya WiFi MCB 4P · `000004jonx` | `sh45wydgedautxda` | 50 | [YAML](devices/tuya_4p_sh45wydgedautxda.yaml) |
+| Tuya WiFi MCB 4P · `000004jonx` | `sh45wydgedautxda` | 55 | [YAML](devices/tuya_4p_sh45wydgedautxda.yaml) |
 
 Counts refer to definitions, including hidden and optional entities. Phase power is in **W**. Confirm the Product ID and local data points (DPs) before selecting a profile. Different brands can share the same ID.
 
@@ -23,7 +25,7 @@ After a HACS update, check that the YAML still exists. Restore it from your copy
 
 - **TO-Q-SYS-JWT:** offline checks only. DP 12 omitted due to inconsistent types. DP 138 cycle scheduling is not implemented.
 - **TOQCB2L:** packed phase readings on DPs 6–8. DP 109 omitted. Writes on both Tongou models are not hardware-verified. Do not rely on these profiles for electrical protection.
-- **4P v2:** compared with local diagnostics and cloud model `000004jonx`. The same model ID was [reported for SMTONOFF STB3L-125/WJ](https://github.com/make-all/tuya-local/issues/2813); the retail model is not confirmed. Uses DP 9 for 17 alarm flags. Protection blocks 17 and 18 are read-only and may be absent over LAN. Unverified thresholds retain numeric labels. Only DP 16 controls the breaker. Do not trigger a fault to test the profile.
+- **4P v3:** compared with local diagnostics and cloud model `000004jonx`. The same model ID was [reported for SMTONOFF STB3L-125/WJ](https://github.com/make-all/tuya-local/issues/2813); the retail model is not confirmed. Uses DP 9 for 17 alarm flags. Protection blocks 17 and 18 are read-only and may be absent over LAN. Unverified thresholds retain numeric labels. See CONTROLS.md for writable commands. Do not trigger a fault to test the profile.
 
 For reports, include the profile filename, firmware and integration versions, and redacted DP examples. Never post credentials, local keys, device IDs or full diagnostics.
 

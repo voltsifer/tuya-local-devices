@@ -1,6 +1,6 @@
 # Local Tuya profile. Same product ID as tomzn_swc32v4_breaker; choose this variant manually.
-# Only DP 16 controls the switch. No protection settings or test commands.
-# v2, model 000004jonx. DP 101: remaining countdown in seconds; original name retained for HA unique ID.
+# Experimental: DP 101 plus four disabled-by-default controls.
+# v3, model 000004jonx. DP 101: remaining countdown in seconds; original name retained for HA unique ID.
 # DP 9 fault bitmap, bit index from Tuya label order (nonzero faults not tested):
 # 0: short_circuit_alarm
 # 1: surge_alarm
@@ -816,3 +816,65 @@ entities:
     - dps_val: 20282409617818769876954233440257
       value: true
     - value: false
+
+# Local availability is firmware dependent. No commands on startup.
+- entity: number
+  name: Countdown
+  category: config
+  mode: box
+  icon: mdi:timer-outline
+  dps:
+  - id: 101
+    name: value
+    type: integer
+    unit: s
+    optional: true
+    range:
+      min: 0
+      max: 86400
+    mapping:
+    - step: 1
+- entity: switch
+  name: Prepayment
+  category: config
+  hidden: true
+  dps:
+  - id: 11
+    name: switch
+    type: boolean
+    optional: true
+- entity: number
+  name: Add prepaid energy
+  category: config
+  mode: box
+  hidden: true
+  dps:
+  - id: 14
+    name: value
+    type: integer
+    optional: true
+    unit: kWh
+    range:
+      min: 0
+      max: 999999
+    mapping:
+    - scale: 100
+      step: 1
+- entity: button
+  name: Reset energy counter
+  category: config
+  hidden: true
+  dps:
+  - id: 12
+    name: button
+    type: boolean
+    optional: true
+- entity: button
+  name: Leakage self test
+  category: config
+  hidden: true
+  dps:
+  - id: 21
+    name: button
+    type: boolean
+    optional: true
