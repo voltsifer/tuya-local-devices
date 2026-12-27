@@ -479,7 +479,7 @@ entities:
       value: true
 
 # DPs 17/18: observed record order; only expose thresholds when code and mode match.
-# alarm_only = 0, trip = 1. Unconfirmed codes have no inferred unit.
+# alarm_only = 0, trip = 1. No inferred units for records without a confirmed scale.
 - entity: sensor
   name: Protection block 17 raw
   category: diagnostic
@@ -536,7 +536,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP17 code 4 threshold
+  name: Leakage current threshold
   category: diagnostic
   dps:
   - id: 17
@@ -556,7 +556,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP17 code 4 response
+  name: Leakage current response
   category: diagnostic
   dps:
   - id: 17
@@ -581,7 +581,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP17 code 5 threshold
+  name: High temperature threshold
   category: diagnostic
   dps:
   - id: 17
@@ -601,7 +601,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP17 code 5 response
+  name: High temperature response
   category: diagnostic
   dps:
   - id: 17
@@ -727,7 +727,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP18 code 4 threshold
+  name: Undervoltage threshold
   category: diagnostic
   dps:
   - id: 18
@@ -747,7 +747,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP18 code 4 response
+  name: Undervoltage response
   category: diagnostic
   dps:
   - id: 18
@@ -772,7 +772,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP18 code 8 threshold
+  name: Insufficient balance threshold
   category: diagnostic
   dps:
   - id: 18
@@ -792,7 +792,7 @@ entities:
       value: true
     - value: false
 - entity: sensor
-  name: DP18 code 8 response
+  name: Insufficient balance response
   category: diagnostic
   dps:
   - id: 18
